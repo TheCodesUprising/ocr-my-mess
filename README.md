@@ -53,7 +53,7 @@ sudo apt-get install -y tesseract-ocr jbig2dec libreoffice
     **Optional Dependencies:**
     - `jbig2enc`: For better PDF compression. See the [ocrmypdf documentation](https://ocrmypdf.readthedocs.io/en/latest/jbig2.html) for installation.
 
-2.  **Install `ocr-my-mess` from PyPI**
+2.  **Install `ocr-my-mess` from PyPI** (`Python >= 3.10` required)
 
     ```bash
     pip install ocr-my-mess

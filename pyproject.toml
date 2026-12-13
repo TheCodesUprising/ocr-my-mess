@@ -7,7 +7,7 @@ name = "ocr-my-mess"
 version = "0.3.18"
 description = "A PDF pipeline to convert, OCR, and merge documents."
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
@@ -55,7 +55,7 @@ include = ["pdf_pipeline*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 # Explicit rule selection keeps lint results stable regardless of the ruff

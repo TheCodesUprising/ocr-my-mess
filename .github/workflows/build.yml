@@ -19,7 +19,7 @@ jobs:
         with:
           miniconda-version: latest
           auto-update-conda: true
-          python-version: 3.9
+          python-version: '3.10'
           environment-file: config/conda/environment-linux.yml
           activate-environment: ocr-my-mess
           auto-activate-base: false
@@ -114,7 +114,7 @@ jobs:
         with:
           miniconda-version: latest
           auto-update-conda: true
-          python-version: 3.9
+          python-version: '3.10'
           environment-file: ${{ matrix.env_file }}
           activate-environment: ocr-my-mess
           auto-activate-base: false
