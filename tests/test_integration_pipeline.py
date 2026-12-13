@@ -14,13 +14,18 @@ from pathlib import Path
 
 import fitz  # PyMuPDF
 import pytest
+from click.testing import CliRunner
 from PIL import Image, ImageDraw, ImageFont
-from typer.testing import CliRunner
+from typer.main import get_command
 
 from pdf_pipeline.cli import app  # Import the Typer app object
 from pdf_pipeline.utils import check_command_exists
 
 runner = CliRunner()
+# Use click's CliRunner on the resolved command instead of typer's wrapper: the
+# latter keeps captured streams after they are closed by recent click releases
+# ("ValueError: I/O operation on closed file") depending on the typer version.
+cli = get_command(app)
 logger = logging.getLogger(__name__)
 
 
@@ -122,10 +127,10 @@ def test_full_pipeline(test_data_dir: Path):
         "--no-convert-office",  # inutile mais explicite
     ]
 
-    convert_result = runner.invoke(app, convert_args, input="n\n")
+    convert_result = runner.invoke(cli, convert_args, input="n\n")
     assert convert_result.exit_code == 0, f"Convert command failed: {convert_result.stdout}"
 
-    merge_result = runner.invoke(app, [
+    merge_result = runner.invoke(cli, [
         "merge",
         "--verbose",
         "--input-dir", str(output_dir),
@@ -165,7 +170,7 @@ def test_page_count_integrity(test_data_dir: Path):
         "-O", "0",
     ]
 
-    run_result = runner.invoke(app, run_args, input="n\n") # Answer 'no' to cache prompt
+    run_result = runner.invoke(cli, run_args, input="n\n") # Answer 'no' to cache prompt
     assert run_result.exit_code == 0, f"Pipeline command failed: {run_result.stdout}"
 
     assert final_pdf_path.exists(), "Final merged PDF was not created for page count test."
