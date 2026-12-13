@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ocr-my-mess"
-version = "0.3.17"
+version = "0.3.18"
 description = "A PDF pipeline to convert, OCR, and merge documents."
 readme = "README.md"
 requires-python = ">=3.7"
@@ -17,8 +17,9 @@ dependencies = [
     "rich>=13.0.0",
     "typer[all]>=0.9.0",
     "pypdf>=3.0.0",
-    "ttkbootstrap>=1.10.1",
     "ocrmypdf",
+    # GUI toolkit, installed by default. The CLI never imports it.
+    "ttkbootstrap>=1.10.1",
 ]
 
 [project.urls]
@@ -27,9 +28,25 @@ dependencies = [
 
 [project.scripts]
 ocr-my-mess = "pdf_pipeline.main:main"
+ocr-my-mess-cli = "pdf_pipeline.cli:main"
+ocr-my-mess-gui = "pdf_pipeline.main:gui_main"
 
 [project.optional-dependencies]
-dev = ["pymupdf", "ruff", "pytest", "pyinstaller", "twine", "pypdf"]
+# GUI dependencies are installed by default; this extra is kept for backwards
+# compatibility (`pip install "ocr-my-mess[gui]"` remains valid).
+# Tkinter itself ships with Python but may need a system package, e.g.
+# python3-tk (Debian/Ubuntu) or python3-tkinter (Fedora).
+gui = ["ttkbootstrap>=1.10.1"]
+# Used by the release workflow: `pip install -e ".[build]"`.
+build = ["build>=1.0.0"]
+dev = [
+    "pymupdf",
+    "ruff",
+    "pytest",
+    "pyinstaller",
+    "twine",
+    "pypdf",
+]
 
 [tool.setuptools]
 [tool.setuptools.packages.find]

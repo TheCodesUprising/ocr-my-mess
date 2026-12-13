@@ -59,6 +59,11 @@ sudo apt-get install -y tesseract-ocr jbig2dec libreoffice
     pip install ocr-my-mess
     ```
 
+    Tkinter (`python3-tk` on Debian/Ubuntu, `python3-tkinter` on Fedora) and
+    `ttkbootstrap` are installed by default for the GUI. They are **optional at
+    runtime**: the CLI never imports Tkinter, so it keeps working if Tk is
+    missing, outdated or broken.
+
 
 ## Fedora Atomic & secureblue (Toolbx)
 
@@ -110,7 +115,9 @@ The application can be run in two modes:
 
 ### Command-Line Interface (CLI)
 
-The CLI provides several commands, including `run`, `convert` and `merge`.
+The CLI provides several commands, including `run`, `convert` and `merge`. It
+never imports Tkinter, so it works even if the GUI stack is unavailable; it can
+be invoked with `ocr-my-mess-cli` or `ocr-my-mess` with arguments.
 
 ```bash
 # General help
@@ -131,7 +138,10 @@ ocr-my-mess merge --input-dir /path/to/output --output-file /path/to/final.pdf
 
 ### Graphical User Interface (GUI)
 
-For a more visual approach, you can launch the GUI by running the command without any arguments.
+For a more visual approach, launch the GUI by running the command without any
+arguments (or `ocr-my-mess-gui`). Tkinter and `ttkbootstrap` are installed by
+default; if the GUI cannot start (missing/broken Tk, no display), the error is
+reported cleanly and the CLI help is shown instead.
 
 ```bash
 ocr-my-mess

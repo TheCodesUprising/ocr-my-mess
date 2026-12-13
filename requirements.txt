@@ -1,3 +1,5 @@
+# Core dependencies, including the GUI toolkit (installed by default).
+# The CLI works even if Tkinter is missing or broken: it is imported lazily.
 ocrmypdf>=16.0.0
 pikepdf>=8.0.0
 Pillow>=10.0.0
