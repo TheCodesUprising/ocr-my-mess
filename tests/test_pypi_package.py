@@ -1,10 +1,11 @@
-import subprocess
-import sys
-import shutil
-from pathlib import Path
-import pytest
 import glob
 import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
 
 PROJECT_ROOT = Path(__file__).parent.parent
 DIST_PATH = PROJECT_ROOT / "dist"

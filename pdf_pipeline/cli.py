@@ -8,8 +8,8 @@ This module provides a CLI powered by Typer with two main commands:
 import logging
 import shutil
 import sys
-from pathlib import Path
 from importlib import metadata
+from pathlib import Path
 from typing import Optional
 
 import typer
@@ -20,7 +20,10 @@ from typing_extensions import Annotated
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
-from pdf_pipeline import convert as convert_module, merge as merge_module, utils  # noqa: E402
+from pdf_pipeline import convert as convert_module  # noqa: E402
+from pdf_pipeline import merge as merge_module  # noqa: E402
+from pdf_pipeline import utils  # noqa: E402
+
 
 def version_callback(value: bool):
     if value:

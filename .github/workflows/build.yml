@@ -196,8 +196,9 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/') && success()
     needs:
+      # Only the Linux test/build pipeline gates the PyPI release: the wheel is
+      # pure Python, so a flaky macOS/Windows PyInstaller build must not block it.
       - test-packaged-linux
-      - build-cross-platform
     environment:
       name: pypi
       url: https://pypi.org/project/ocr-my-mess

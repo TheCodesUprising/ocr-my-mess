@@ -1,7 +1,10 @@
-import pytest
 from pathlib import Path
+
+import pytest
+
 from pdf_pipeline.convert import convert_office_to_pdf
 from pdf_pipeline.utils import check_command_exists
+
 
 @pytest.mark.integration
 @pytest.mark.skipif(not check_command_exists("libreoffice"), reason="LibreOffice not found")

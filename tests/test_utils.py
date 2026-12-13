@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from pdf_pipeline.utils import find_files, check_command_exists
+from pdf_pipeline.utils import check_command_exists, find_files
 
 
 @pytest.fixture

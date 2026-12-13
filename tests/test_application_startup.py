@@ -1,10 +1,12 @@
+import os
 import subprocess
 import sys
-import os
 from unittest.mock import patch
+
 import pytest
 
 from pdf_pipeline.gui import App
+
 
 def test_cli_help():
     """Test that the CLI starts and shows the help message."""

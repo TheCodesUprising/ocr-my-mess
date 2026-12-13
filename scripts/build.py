@@ -1,10 +1,11 @@
-import subprocess
-import sys
-from pathlib import Path
-import site
 import glob
 import os
 import shutil
+import site
+import subprocess
+import sys
+from pathlib import Path
+
 
 def def_get_ocrmypdf_data_path():
     import ocrmypdf.data

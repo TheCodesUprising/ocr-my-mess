@@ -5,23 +5,20 @@ This test simulates a real-world scenario by invoking the CLI commands directly
 in-process, avoiding subprocess and environment issues.
 """
 
-import zipfile
+import difflib
 import logging
-import sys
 import platform
+import sys
+import zipfile
 from pathlib import Path
 
 import fitz  # PyMuPDF
 import pytest
-import difflib
-
 from PIL import Image, ImageDraw, ImageFont
 from typer.testing import CliRunner
 
 from pdf_pipeline.cli import app  # Import the Typer app object
 from pdf_pipeline.utils import check_command_exists
-
-
 
 runner = CliRunner()
 logger = logging.getLogger(__name__)

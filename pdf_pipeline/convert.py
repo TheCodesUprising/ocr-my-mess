@@ -9,6 +9,7 @@ This module orchestrates the process of:
 """
 
 import logging
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -16,21 +17,18 @@ import zipfile
 from pathlib import Path
 from typing import Callable, Optional
 
-import shutil
-
-import ocrmypdf
 import img2pdf
+import ocrmypdf
 from rich.progress import Progress
 
 from . import utils
 from .utils import (
+    SUPPORTED_ARCHIVE_EXTENSIONS,
     SUPPORTED_IMAGE_EXTENSIONS,
     SUPPORTED_OFFICE_EXTENSIONS,
-    SUPPORTED_ARCHIVE_EXTENSIONS,
     SUPPORTED_PDF_EXTENSION,
     check_command_exists,
 )
-
 
 log = logging.getLogger(__name__)
 

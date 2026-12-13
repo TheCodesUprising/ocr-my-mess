@@ -1,9 +1,10 @@
-import subprocess
 import os
+import shutil
+import subprocess
 from pathlib import Path
+
 import pytest
 from pypdf import PdfReader
-import shutil
 
 EXECUTABLE_PATH = os.environ.get("OCR_MY_MESS_EXECUTABLE")
 

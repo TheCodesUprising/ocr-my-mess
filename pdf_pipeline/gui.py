@@ -17,13 +17,26 @@ import threading
 import time
 import tkinter as tk
 import webbrowser
+from importlib import metadata
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext
-from typing import Optional, List
-from importlib import metadata
+from typing import List, Optional
 
 import ttkbootstrap as ttk
-from ttkbootstrap.constants import (BOTH, DANGER, FLAT, LEFT, RIGHT, SECONDARY, SUCCESS, X, NORMAL, DISABLED, INVERSE)
+from ttkbootstrap.constants import (
+    BOTH,
+    DANGER,
+    DISABLED,
+    FLAT,
+    INVERSE,
+    LEFT,
+    NORMAL,
+    RIGHT,
+    SECONDARY,
+    SUCCESS,
+    X,
+)
+
 try:
     from ttkbootstrap.tooltip import ToolTip
 except ImportError:
@@ -36,7 +49,9 @@ except ImportError:
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
-from pdf_pipeline import convert as convert_module, merge as merge_module, utils  # noqa: E402
+from pdf_pipeline import convert as convert_module  # noqa: E402
+from pdf_pipeline import merge as merge_module  # noqa: E402
+from pdf_pipeline import utils  # noqa: E402
 
 
 class QueueHandler(logging.Handler):

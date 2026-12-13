@@ -12,7 +12,7 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-from pypdf import PdfWriter, PdfReader
+from pypdf import PdfReader, PdfWriter
 from rich.progress import Progress
 
 log = logging.getLogger(__name__)

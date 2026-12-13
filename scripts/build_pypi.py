@@ -1,7 +1,8 @@
+import shutil
 import subprocess
 import sys
-import shutil
 from pathlib import Path
+
 
 def build_pypi_package():
     """Builds the PyPI source distribution and wheel."""
