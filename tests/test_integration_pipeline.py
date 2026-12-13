@@ -1,32 +1,42 @@
 """
-Full integration test for the ocr-my-mess pipeline using Typer's CliRunner.
+Full integration test for the ocr-my-mess pipeline.
 
-This test simulates a real-world scenario by invoking the CLI commands directly
-in-process, avoiding subprocess and environment issues.
+This test simulates a real-world scenario by running the CLI as a subprocess
+(`python -m pdf_pipeline.cli ...`). Driving the CLI in-process through a test
+harness is not portable: its captured streams end up closed after a full run,
+raising "ValueError: I/O operation on closed file" (observed with typer's
+vendored runner), and `click` is no longer a dependency of recent typer
+releases.
 """
 
 import difflib
 import logging
 import platform
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
 import fitz  # PyMuPDF
 import pytest
-from click.testing import CliRunner
 from PIL import Image, ImageDraw, ImageFont
-from typer.main import get_command
 
-from pdf_pipeline.cli import app  # Import the Typer app object
 from pdf_pipeline.utils import check_command_exists
 
-runner = CliRunner()
-# Use click's CliRunner on the resolved command instead of typer's wrapper: the
-# latter keeps captured streams after they are closed by recent click releases
-# ("ValueError: I/O operation on closed file") depending on the typer version.
-cli = get_command(app)
+PROJECT_ROOT = Path(__file__).parent.parent
 logger = logging.getLogger(__name__)
+
+
+def run_cli(args, input_text: str | None = None) -> subprocess.CompletedProcess:
+    """Run the CLI in a subprocess and return the completed process."""
+    return subprocess.run(
+        [sys.executable, "-m", "pdf_pipeline.cli", *args],
+        input=input_text,
+        capture_output=True,
+        text=True,
+        cwd=PROJECT_ROOT,
+        check=False,
+    )
 
 
 # --- Test Data Configuration ---
@@ -127,16 +137,16 @@ def test_full_pipeline(test_data_dir: Path):
         "--no-convert-office",  # inutile mais explicite
     ]
 
-    convert_result = runner.invoke(cli, convert_args, input="n\n")
-    assert convert_result.exit_code == 0, f"Convert command failed: {convert_result.stdout}"
+    convert_result = run_cli(convert_args, input_text="n\n")
+    assert convert_result.returncode == 0, f"Convert command failed: {convert_result.stdout}"
 
-    merge_result = runner.invoke(cli, [
+    merge_result = run_cli([
         "merge",
         "--verbose",
         "--input-dir", str(output_dir),
         "--output-file", str(final_pdf_path),
     ])
-    assert merge_result.exit_code == 0, f"Merge command failed: {merge_result.stdout}"
+    assert merge_result.returncode == 0, f"Merge command failed: {merge_result.stdout}"
     assert final_pdf_path.exists(), "Final merged PDF was not created."
 
     # Extraction OCR
@@ -170,8 +180,8 @@ def test_page_count_integrity(test_data_dir: Path):
         "-O", "0",
     ]
 
-    run_result = runner.invoke(cli, run_args, input="n\n") # Answer 'no' to cache prompt
-    assert run_result.exit_code == 0, f"Pipeline command failed: {run_result.stdout}"
+    run_result = run_cli(run_args, input_text="n\n")  # Answer 'no' to cache prompt
+    assert run_result.returncode == 0, f"Pipeline command failed: {run_result.stdout}"
 
     assert final_pdf_path.exists(), "Final merged PDF was not created for page count test."
 
