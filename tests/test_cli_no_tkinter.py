@@ -7,11 +7,20 @@ missing or broken, and check that:
 - the CLI still works;
 - the GUI entry point fails with a clean, actionable message (no traceback).
 """
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).parent.parent
+
+# Rich/Typer colorize their output. On CI (GitHub Actions) colors are forced
+# even through a pipe, so escape sequences must be stripped before asserting.
+_ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+
+
+def _plain(text: str) -> str:
+    return _ANSI_RE.sub("", text)
 
 
 def _run_with_blocked_tkinter(body: str, error: str = "ImportError") -> subprocess.CompletedProcess:
@@ -89,7 +98,7 @@ else:  # pragma: no cover - should not happen without tkinter
     )
     assert result.returncode == 0, result.stderr
     assert "could not be started" in result.stderr
-    assert "Usage: ocr-my-mess" in result.stdout.replace("\x1b", "")
+    assert "Usage: ocr-my-mess" in _plain(result.stdout)
 
 
 def test_gui_entry_point_fails_gracefully_when_tkinter_is_broken():
@@ -109,7 +118,7 @@ else:  # pragma: no cover
     )
     assert result.returncode == 0, result.stderr
     assert "RuntimeError" in result.stderr
-    assert "Usage: ocr-my-mess" in result.stdout.replace("\x1b", "")
+    assert "Usage: ocr-my-mess" in _plain(result.stdout)
 
 
 def test_gui_runtime_failure_falls_back_to_cli_help():
@@ -150,4 +159,4 @@ else:  # pragma: no cover
     assert result.returncode == 0, result.stderr
     assert "could not be started" in result.stderr
     assert "no display name" in result.stderr
-    assert "Usage: ocr-my-mess" in result.stdout.replace("\x1b", "")
+    assert "Usage: ocr-my-mess" in _plain(result.stdout)
